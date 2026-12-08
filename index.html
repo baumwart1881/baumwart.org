@@ -162,7 +162,10 @@
   .about .eyebrow{color:#e3b07a;}
   .about h2{color:var(--cream);font-size:clamp(1.95rem,3.8vw,2.7rem);margin-bottom:18px;}
   .about p{color:var(--cream-dim);margin-bottom:16px;}
-  .about-head{max-width:62ch;margin-bottom:44px;}
+  .about-head{max-width:62ch;}
+  .about-intro{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:56px;align-items:center;margin-bottom:48px;}
+  .about-photo{margin:0;}
+  .about-photo img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:4px;border:1px solid rgba(243,239,228,0.25);}
   .about-cols{margin-bottom:56px;}
   .about-cols h3{color:var(--cream);font-size:1.2rem;margin-bottom:12px;}
   .about-cols ul{list-style:none;display:flex;flex-direction:column;gap:11px;margin-top:18px;}
@@ -270,6 +273,8 @@
     .ring-graphic{position:relative;top:auto;left:auto;transform:none;order:-1;margin:0 calc((100% - var(--d)) / 2) 14px;}
     .service-grid{grid-template-columns:1fr;}
     .about-quali ul{grid-template-columns:1fr;}
+    .about-intro{grid-template-columns:1fr;gap:28px;}
+    .about-photo{max-width:340px;}
     .about-stats{grid-template-columns:1fr 1fr;}
     .contact .wrap{grid-template-columns:1fr;}
     .process-item{grid-template-columns:50px 1fr;}
@@ -444,10 +449,13 @@
 
 <section class="about" id="baumwart">
   <div class="wrap">
+    <div class="about-intro">
     <div class="about-head">
       <span class="eyebrow">Der Baumwart</span>
       <h2>Handwerk mit Geschichte</h2>
       <p>Baumwart Alb wurde 2020 gegründet, von einem Friedhofsgärtner Azubi, der Kletterer in den Bäumen bestaunte - vom Gärtnern zur Seilklettertechnik.</p>
+    </div>
+    <figure class="about-photo"><img src="images/baumwart.jpg" width="900" height="1125" loading="lazy" decoding="async" alt="Der Baumwart in gelbem Kletterhelm und grüner Jacke, im Hintergrund ein winterlich bereifter Baum"></figure>
     </div>
     <div class="about-cols">
       <details class="about-history">
