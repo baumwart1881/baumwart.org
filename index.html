@@ -252,6 +252,20 @@
   .net-item h3 a::after{content:" →";color:var(--amber-dark);}
   .net-item h3 a:hover,.net-item h3 a:focus-visible{color:var(--amber-dark);border-bottom-color:var(--amber-dark);}
   .net-item p{color:#5a5344;font-size:0.95rem;max-width:62ch;margin:0;}
+  .beispiel{background:var(--cream-dim);}
+  .beispiel-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start;}
+  .beispiel-grid figure{margin:0;}
+  .beispiel-grid .frame{position:relative;aspect-ratio:3/4;overflow:hidden;border-radius:4px;background:var(--forest-deep);}
+  .beispiel-grid .frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
+  .slideshow .frame img{opacity:0;}
+  .slideshow .frame img.on{opacity:1;}
+  .beispiel-grid figcaption{margin-top:10px;font-size:0.88rem;color:#5a5344;}
+  .ss-toggle{position:absolute;left:12px;bottom:12px;z-index:2;border:0;border-radius:999px;padding:8px 16px;background:rgba(24,35,25,0.82);color:var(--cream);font:500 0.85rem "Work Sans",sans-serif;cursor:pointer;}
+  .ss-toggle:hover{background:var(--forest);}
+  .ss-toggle:focus-visible{outline:2px solid var(--amber);outline-offset:2px;}
+  .ss-dots{position:absolute;right:12px;bottom:12px;z-index:2;display:flex;gap:5px;padding:9px 10px;border-radius:999px;background:rgba(24,35,25,0.6);}
+  .ss-dots span{width:6px;height:6px;border-radius:50%;background:rgba(243,239,228,0.4);}
+  .ss-dots span.on{background:var(--cream);}
   .mobile-bar{display:none;}
 
   @media (max-width:900px){
@@ -275,6 +289,8 @@
     .about-quali ul{grid-template-columns:1fr;}
     .about-intro{grid-template-columns:1fr;gap:28px;}
     .about-photo{max-width:340px;}
+    .beispiel-grid{grid-template-columns:1fr 1fr;}
+    .beispiel-grid .slideshow{grid-column:1/-1;width:100%;max-width:420px;justify-self:center;}
     .about-stats{grid-template-columns:1fr 1fr;}
     .contact .wrap{grid-template-columns:1fr;}
     .process-item{grid-template-columns:50px 1fr;}
@@ -394,7 +410,7 @@
       <div class="service">
         <span class="num">02</span>
         <h3>Baumfällung</h3>
-        <p>Seilgestützt in schwer zugänglichen Lagen - sauber, sicher, ohne große Flurschäden.</p>
+        <p>Seilgestützt in schwer zugänglichen Lagen - sauber, sicher, ohne große Flurschäden. <a class="wlink" href="#beispiel">Beispiel ansehen</a></p>
       </div>
       <div class="service">
         <span class="num">03</span>
@@ -443,6 +459,40 @@
         <span class="step">4</span>
         <div><h3>Nachsorge</h3><p>Beräumung des Schnittgutes und Beratung zur weiteren Pflege.</p></div>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="beispiel" id="beispiel">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Aus der Praxis</span>
+      <h2>Beispiel: Baumfällung in Etappen</h2>
+      <p>Steht ein Baum dicht an Gebäuden, bleibt kein Platz zum Fällen. Dann tragen wir ihn Stück für Stück von oben nach unten ab – am Seil gesichert und kontrolliert. Die Bildfolge zeigt ein Beispiel.</p>
+    </div>
+    <div class="beispiel-grid">
+      <figure class="slideshow" id="slideshow">
+        <div class="frame">
+          <img class="on" src="images/baumfaellung-01.jpg" width="720" height="960" alt="Baumkletterer arbeitet seilgesichert an der Spitze eines hohen, entasteten Stamms neben einem Gebäude (Bildfolge einer Baumfällung in Etappen)" loading="lazy">
+          <img src="images/baumfaellung-02.jpg" width="720" height="960" alt="" loading="lazy">
+          <img src="images/baumfaellung-03.jpg" width="720" height="960" alt="" loading="lazy">
+          <img src="images/baumfaellung-04.jpg" width="720" height="960" alt="" loading="lazy">
+          <img src="images/baumfaellung-05.jpg" width="720" height="960" alt="" loading="lazy">
+          <img src="images/baumfaellung-06.jpg" width="720" height="960" alt="" loading="lazy">
+          <img src="images/baumfaellung-07.jpg" width="720" height="960" alt="" loading="lazy">
+          <button class="ss-toggle" type="button" hidden>Pause</button>
+          <span class="ss-dots" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
+        </div>
+        <figcaption>Bildfolge: Der Baum wird von oben nach unten in Stücken abgetragen.</figcaption>
+      </figure>
+      <figure>
+        <div class="frame"><img src="images/baumfaellung-08.jpg" width="720" height="960" alt="Baumkletterer in Schutzausrüstung sitzt seilgesichert am Stamm, neben einem großen abgesägten Ast" loading="lazy"></div>
+        <figcaption>Am Seil gesichert und in voller Schutzausrüstung.</figcaption>
+      </figure>
+      <figure>
+        <div class="frame"><img src="images/baumfaellung-09.jpg" width="720" height="960" alt="Baumkletterer sägt mit der Motorsäge am Stamm, Sägespäne fliegen durch die Luft" loading="lazy"></div>
+        <figcaption>Sägearbeit am Stamm, Schnitt für Schnitt.</figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -690,6 +740,49 @@
 <script>
   // Copyright-Jahr automatisch auf das aktuelle Jahr setzen (ohne JavaScript bleibt 2026 stehen)
   document.querySelectorAll('[data-jahr]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
+</script>
+
+<script>
+  // Diashow „Baumfällung in Etappen“: 0,75 s pro Foto, Pause-Knopf, startet erst beim Sichtbarwerden.
+  // Bei „Bewegung reduzieren“ startet sie nicht von selbst.
+  (function () {
+    var box = document.getElementById('slideshow');
+    if (!box || !window.IntersectionObserver) return;
+    var bilder = [].slice.call(box.querySelectorAll('.frame > img'));
+    var punkte = [].slice.call(box.querySelectorAll('.ss-dots span'));
+    var knopf = box.querySelector('.ss-toggle');
+    var i = 0, timer = null, sichtbar = false, bereit = false;
+    var spielt = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    knopf.hidden = false;
+
+    function zeige(n) {
+      bilder[i].classList.remove('on'); punkte[i].classList.remove('on');
+      i = n;
+      bilder[i].classList.add('on'); punkte[i].classList.add('on');
+    }
+    function anwenden() {
+      var los = spielt && sichtbar && bereit && !document.hidden;
+      if (los && !timer) timer = setInterval(function () { zeige((i + 1) % bilder.length); }, 750);
+      if (!los && timer) { clearInterval(timer); timer = null; }
+      knopf.textContent = spielt ? 'Pause' : 'Abspielen';
+    }
+    knopf.addEventListener('click', function () { spielt = !spielt; anwenden(); });
+    document.addEventListener('visibilitychange', anwenden);
+
+    // Alle Fotos vorab laden, damit der Wechsel nicht ruckelt
+    var laden = new IntersectionObserver(function (e) {
+      if (!e[0].isIntersecting) return;
+      laden.disconnect();
+      Promise.all(bilder.map(function (b) {
+        b.loading = 'eager';
+        return b.decode ? b.decode().catch(function () {}) : Promise.resolve();
+      })).then(function () { bereit = true; anwenden(); });
+    }, { rootMargin: '800px 0px' });
+    laden.observe(box);
+
+    new IntersectionObserver(function (e) { sichtbar = e[0].isIntersecting; anwenden(); }, { threshold: 0.4 }).observe(box);
+    anwenden();
+  })();
 </script>
 
 </body>
