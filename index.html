@@ -156,6 +156,11 @@
   .process-item .step{font-family:"Fraunces",serif;font-style:italic;font-size:1.6rem;color:var(--moss);}
   .process-item h3{font-size:1.1rem;margin-bottom:6px;}
   .process-item p{color:#5a5344;font-size:0.93rem;max-width:60ch;}
+  .process-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:56px;align-items:start;}
+  .process-photo{margin:0;}
+  .process-photo img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:4px;}
+  .process-photo figcaption{margin-top:10px;font-size:0.88rem;color:#5a5344;}
+  .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
 
   .about{background:var(--forest);color:var(--cream-dim);}
   .about .wrap{display:block;}
@@ -289,6 +294,8 @@
     .about-quali ul{grid-template-columns:1fr;}
     .about-intro{grid-template-columns:1fr;gap:28px;}
     .about-photo{max-width:340px;}
+    .process-grid{grid-template-columns:1fr;gap:32px;}
+    .process-photo{max-width:340px;}
     .beispiel-grid{grid-template-columns:1fr 1fr;}
     .beispiel-grid .slideshow{grid-column:1/-1;width:100%;max-width:420px;justify-self:center;}
     .about-stats{grid-template-columns:1fr 1fr;}
@@ -397,6 +404,7 @@
 
 <section class="services" id="leistungen">
   <div class="wrap">
+    <h2 class="sr-only">Leistungen</h2>
     <div class="section-head">
       <span class="eyebrow">Leistungen</span>
       <p>Von der Kontrolle bis zur fachgerechten Fällung - jede Maßnahme nach ZTV-Baumpflege-Standard.</p>
@@ -404,7 +412,7 @@
     <div class="service-grid">
       <div class="service">
         <span class="num">01</span>
-        <h3>Kronenschnitt- &amp; Pflege</h3>
+        <h3>Kronenschnitt &amp; Pflege</h3>
         <p>Kroneneinkürzung für Statik und Revitalisierung, Totholzentfernung zur Verkehrssicherung.</p>
       </div>
       <div class="service">
@@ -420,7 +428,7 @@
       <div class="service">
         <span class="num">04</span>
         <h3>Pflege von Streuobstwiesen</h3>
-        <p>Umfangreiche Erfahrung in der Erhaltung und Pflege von <a class="wlink" href="streuobstwiesen.html" title="Mehr über Streuobstwiesen: Geschichte, Bedeutung und Pflege">Streuobstwiesen</a> -lassen Sie sich bei der Planung beraten.</p>
+        <p>Umfangreiche Erfahrung in der Erhaltung und Pflege von <a class="wlink" href="streuobstwiesen.html" title="Mehr über Streuobstwiesen: Geschichte, Bedeutung und Pflege">Streuobstwiesen</a> – lassen Sie sich bei der Planung beraten.</p>
       </div>
       <div class="service">
         <span class="num">05</span>
@@ -442,6 +450,7 @@
       <span class="eyebrow">Ablauf</span>
       <h2>So arbeiten wir</h2>
     </div>
+    <div class="process-grid">
     <div class="process-list">
       <div class="process-item">
         <span class="step">1</span>
@@ -459,6 +468,8 @@
         <span class="step">4</span>
         <div><h3>Nachsorge</h3><p>Beräumung des Schnittgutes und Beratung zur weiteren Pflege.</p></div>
       </div>
+    </div>
+    <figure class="process-photo"><img src="images/team.jpg" width="720" height="900" loading="lazy" decoding="async" alt="Zwei Baumkletterer in Helm und Klettergeschirr stehen seilgesichert in der Krone eines Baums vor blauem Himmel"><figcaption>Durchführung im Team, am Seil gesichert in der Baumkrone.</figcaption></figure>
     </div>
   </div>
 </section>
@@ -480,7 +491,7 @@
           <img src="images/baumfaellung-05.jpg" width="720" height="960" alt="" loading="lazy">
           <img src="images/baumfaellung-06.jpg" width="720" height="960" alt="" loading="lazy">
           <button class="ss-toggle" type="button" hidden>Pause</button>
-          <span class="ss-dots" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
+          <span class="ss-dots" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span><span></span><span></span></span>
         </div>
         <figcaption>Bildfolge: Auf Wunsch bauen wir Ihnen einen Baum in den Garten. ;)</figcaption>
       </figure>
