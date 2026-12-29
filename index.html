@@ -194,13 +194,16 @@
   .contact-list{list-style:none;font-family:"JetBrains Mono",monospace;font-size:0.9rem;display:flex;flex-direction:column;gap:10px;}
   .contact-list a{text-decoration:none;border-bottom:1px solid var(--moss);}
   .termine{margin-top:40px;}
-  .termine summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:14px;}
+  .termine summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 16px;background:var(--forest);color:var(--cream);border-radius:4px;transition:background .2s ease;}
   .termine summary::-webkit-details-marker{display:none;}
-  .termine summary::after{content:"+";flex-shrink:0;font-family:"JetBrains Mono",monospace;font-size:1.4rem;line-height:1;color:var(--amber-dark);}
-  .termine[open] summary::after{content:"–";}
-  .termine summary:focus-visible{outline:2px solid var(--amber);outline-offset:4px;border-radius:2px;}
-  .termine[open]>summary{margin-bottom:12px;}
-  .termine h3{font-size:1.25rem;margin:0;}
+  .termine summary:hover{background:var(--forest-deep);}
+  .termine summary::after{content:"";flex-shrink:0;width:36px;height:36px;border-radius:50%;background:var(--amber-dark) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23f3efe4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6l5 5 5-5'/%3E%3C/svg%3E") center/16px 16px no-repeat;transition:transform .25s ease;}
+  .termine[open] summary::after{transform:rotate(180deg);}
+  .termine summary:focus-visible{outline:2px solid var(--amber);outline-offset:3px;}
+  .termine[open]>summary{margin-bottom:14px;}
+  .termine h3{font-size:1.1rem;line-height:1.3;margin:0;color:var(--cream);}
+  .termine-sub{display:block;margin-top:3px;font-family:"Work Sans",sans-serif;font-size:0.85rem;font-weight:400;color:var(--cream-dim);}
+  .termine:not([open]) .when-open,.termine[open] .when-closed{display:none;}
   .termine p{font-size:0.92rem;margin-bottom:14px;}
   .kal{width:100%;max-width:360px;background:var(--cream-dim);border:1px solid var(--ring);border-radius:4px;padding:14px;}
   .kal-kopf{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;}
@@ -335,7 +338,7 @@
   }
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto;}
-    nav,#menu-toggle:checked ~ nav,.mobile-bar{transition:none;}
+    nav,#menu-toggle:checked ~ nav,.mobile-bar,.termine summary::after{transition:none;}
   }
 </style>
 </head>
@@ -613,7 +616,7 @@
         <li>Münsingen und Umgebung - auch weitere Anfahrten sind möglich</li>
       </ul>
       <details class="termine" id="termine">
-        <summary><h3>Termin für Besichtigung &amp; Beratung</h3></summary>
+        <summary><h3>Termin für Besichtigung &amp; Beratung<span class="termine-sub">Mo–Sa ab 15 Uhr · <span class="when-closed">Kalender öffnen</span><span class="when-open">Kalender schließen</span></span></h3></summary>
         <p>Montag bis Samstag, jeweils ab 15 Uhr. Tippen Sie ein freies Datum an, dann öffnet sich Ihr E-Mail-Programm mit einer vorbereiteten Anfrage.</p>
         <div class="kal" id="kalender">
           <div class="kal-kopf">
